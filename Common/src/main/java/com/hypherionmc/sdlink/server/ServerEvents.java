@@ -20,6 +20,7 @@ import com.hypherionmc.sdlink.api.accounts.MinecraftAccount;
 import com.hypherionmc.sdlink.api.events.SDLinkReadyEvent;
 import com.hypherionmc.sdlink.api.events.VerificationEvent;
 import com.hypherionmc.sdlink.api.messaging.MessageType;
+import com.hypherionmc.sdlink.api.messaging.Result;
 import com.hypherionmc.sdlink.api.messaging.discord.DiscordMessage;
 import com.hypherionmc.sdlink.api.messaging.discord.DiscordMessageBuilder;
 import com.hypherionmc.sdlink.compat.rolesync.RoleSync;
@@ -862,6 +863,20 @@ public final class ServerEvents {
 
         matcher.appendTail(result);
         return result.toString();
+    }
+
+    public void disconnectNonWhitelistedPlayers() {
+        if (!SDLinkConfig.INSTANCE.accessControl.enabled && !SDLinkConfig.INSTANCE.accessControl.optionalVerification)
+            return;
+
+        minecraftServer.getPlayers().forEach(player -> {
+            MinecraftAccount mcAccount = MinecraftAccount.of(player.getGameProfile());
+            Result canLogin = mcAccount.canLogin();
+
+            if (canLogin.isError()) {
+                player.disconnect(Text.formatted(canLogin.getMessage()));
+            }
+        });
     }
 
 }

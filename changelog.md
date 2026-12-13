@@ -12,3 +12,7 @@
 - Added `largeServer` config toggle, that enables additional features for bots that require verification. This encrypts the databases
 - Added `dontLogMessages` config toggle to stop discord messages from showing up in the console and logs. Optional for bots that require verification
 - Disable GUILD_MEMBERS intent for servers that don't use Access Control or Mentions from chat
+
+**Bug Fixes**:
+
+- Disconnect access control users from server after they get banned, kicked or unverified

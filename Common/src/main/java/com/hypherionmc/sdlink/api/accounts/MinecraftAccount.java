@@ -16,6 +16,7 @@ import com.hypherionmc.sdlink.core.discord.hooks.DiscordRoleHooks;
 import com.hypherionmc.sdlink.core.managers.CacheManager;
 import com.hypherionmc.sdlink.core.managers.DatabaseManager;
 import com.hypherionmc.sdlink.core.managers.RoleManager;
+import com.hypherionmc.sdlink.server.ServerEvents;
 import com.hypherionmc.sdlink.util.SDLinkUtils;
 import com.hypherionmc.sdlink.util.translations.SDText;
 import lombok.Getter;
@@ -245,6 +246,8 @@ public final class MinecraftAccount {
             CraterEventBus.INSTANCE.postEvent(new VerificationEvent.PlayerUnverified(MinecraftAccount.of(acc)));
         }
 
+        ServerEvents.getInstance().disconnectNonWhitelistedPlayers();
+
         return Result.success(SDText.translate("account.unverify_success"));
     }
 
@@ -354,6 +357,8 @@ public final class MinecraftAccount {
     }
 
     public void banDiscordMember() {
+        ServerEvents.getInstance().disconnectNonWhitelistedPlayers();
+
         if (!SDLinkConfig.INSTANCE.accessControl.banMemberOnMinecraftBan)
             return;
 

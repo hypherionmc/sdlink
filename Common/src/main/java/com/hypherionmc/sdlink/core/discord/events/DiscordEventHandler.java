@@ -21,6 +21,7 @@ import com.hypherionmc.sdlink.core.managers.ChannelManager;
 import com.hypherionmc.sdlink.core.managers.DatabaseManager;
 import com.hypherionmc.sdlink.core.managers.PermissionChecker;
 import com.hypherionmc.sdlink.core.services.SDLinkPlatform;
+import com.hypherionmc.sdlink.server.ServerEvents;
 import com.hypherionmc.sdlink.util.PKUtil;
 import net.dv8tion.jda.api.JDA;
 import net.dv8tion.jda.api.entities.channel.ChannelType;
@@ -170,6 +171,8 @@ public final class DiscordEventHandler extends ListenerAdapter {
             CacheManager.loadUserCache();
         }
 
+        ServerEvents.getInstance().disconnectNonWhitelistedPlayers();
+
         if (event.getUser().isBot() || !(SDLinkConfig.INSTANCE.accessControl.enabled || SDLinkConfig.INSTANCE.accessControl.optionalVerification))
             return;
 
@@ -216,6 +219,7 @@ public final class DiscordEventHandler extends ListenerAdapter {
             return;
 
         CacheManager.loadUserCache();
+        ServerEvents.getInstance().disconnectNonWhitelistedPlayers();
 
         if (!SDLinkConfig.INSTANCE.accessControl.enabled && !SDLinkConfig.INSTANCE.accessControl.optionalVerification)
             return;
@@ -252,6 +256,7 @@ public final class DiscordEventHandler extends ListenerAdapter {
     @Override
     public void onGuildMemberRoleRemove(@NotNull GuildMemberRoleRemoveEvent event) {
         DiscordRoleHooks.INSTANCE.onRoleRemoved(event);
+        ServerEvents.getInstance().disconnectNonWhitelistedPlayers();
 
         event.getRoles().forEach(role -> {
             RoleSync.INSTANCE.roleRemovedFromMember(event.getMember(), role, event.getGuild(), new ArrayList<>());
