@@ -50,17 +50,13 @@ public final class SDLinkMinecraftBridge {
                 SDLinkRelayClient.INSTANCE.relayMessage(relayMessage);
             }
 
-            if (SDLinkConfig.INSTANCE.generalConfig.largeServer) {
+            if (SDLinkConfig.INSTANCE.generalConfig.dontLogMessages) {
                 // Do NOT fall back to original method.
                 try {
                     ServerEvents.getInstance().getMinecraftServer().broadcastPrivateMessage(component, false);
                 } catch (NoSuchMethodError ignored) {}
             } else {
-                try {
-                    ServerEvents.getInstance().getMinecraftServer().broadcastPrivateMessage(component, false);
-                } catch (NoSuchMethodError e) {
-                    ServerEvents.getInstance().getMinecraftServer().broadcastSystemMessage(component, false);
-                }
+                ServerEvents.getInstance().getMinecraftServer().broadcastSystemMessage(component, false);
             }
 
         } catch (Exception e) {

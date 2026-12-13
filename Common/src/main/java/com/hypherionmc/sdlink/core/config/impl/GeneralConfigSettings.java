@@ -27,8 +27,12 @@ public final class GeneralConfigSettings {
     public String language = "en_us";
 
     @Path("largeServer")
-    @SpecComment("Stop chat messages from showing up in the logs, and encrypt the access control database. Required for bots going through verification")
+    @SpecComment("Encrypt the access control databases. Required for bots going through verification")
     public boolean largeServer = false;
+
+    @Path("dontLogMessages")
+    @SpecComment("Stop discord chat messages from showing up in the logs. Optional requirement for bots going through verification")
+    public boolean dontLogMessages = false;
 
     @Path("configVersion")
     @SpecComment("Internal version control. DO NOT TOUCH!")
