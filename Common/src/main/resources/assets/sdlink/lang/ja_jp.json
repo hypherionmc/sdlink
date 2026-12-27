@@ -1,0 +1,91 @@
+{
+  "account.unlinked": "未連携",
+  "account.notfound": "Minecraftアカウントが見つかりませんでした。スタッフにお問い合わせください",
+  "account.verify_success": "アカウントが認証されました",
+  "account.unverify_success": "アカウントの認証が解除されました",
+  "account.load_failed": "アカウントの読み込みに失敗しました",
+  "account.not_in_database": "サーバーのデータベースにアカウントが見つかりません",
+
+  "error.no_discord_server": "このBotに紐づけられたDiscordサーバーが見つかりません。サーバー管理者に報告してください",
+  "error.empty_cache": "このサーバーのDiscordメンバーキャッシュが空です。サーバーオーナーにDiscordコマンド reloadcache を実行するよう依頼してください",
+  "error.no_roles": "サーバーに必須ロールが設定されていますが、Discordのロールが読み込まれていません。サーバーオーナーに知らせてください",
+  "error.command_failed": "コマンドの実行に失敗しました。サーバーログを確認してください",
+  "error.no_message_perms": "%s でメッセージを送信する権限がありません",
+  "error.no_db_accounts": "このサーバーのデータベースにはプレイヤーが登録されていません",
+  "error.not_a_member": "%s はこのDiscordサーバーのメンバーではありません",
+  "error.not_a_member_of": "あなたは %s のメンバーではないようです。もう一度お試しください",
+  "error.no_match_found": "%s に一致するアカウントが見つかりません",
+  "error.code_length": "4桁の認証コードのみ受け付けています。もう一度お試しください",
+  "error.mc_command_failed": "コマンドの実行に失敗しました: %s",
+  "error.verify.only_by_players": "このコマンドはプレイヤーのみ使用できます",
+  "error.verify.not_enabled": "このサーバーでは認証が有効になっていません",
+  "error.hiding.no_account_provided": "非表示にするプレイヤーを指定してください",
+  "error.hiding.unhide_no_account_provided": "非表示を解除するプレイヤーを指定してください",
+  "error.unknown": "不明",
+
+  "feedback.bot_reloaded": "Botを再読み込みしました",
+
+  "command.help.help": "Botのコマンドとヘルプ",
+  "command.help.title": "Botのコマンド",
+
+  "command.playerlist.help": "サーバーにオンライン中のプレイヤーを一覧表示します",
+  "command.playerlist.title": "オンラインのプレイヤー",
+  "command.playerlist.no_online": "現在オンラインのプレイヤーはいません",
+  "command.playerlist.title_page": "オンラインのプレイヤー - %s/%s ページ",
+  "command.playerlist.footer": "%s/%s 人がオンライン",
+
+  "command.hiddenplayers.help": "サーバー上の非表示プレイヤーを一覧表示します",
+  "command.hiddenplayers.title": "非表示のプレイヤー",
+  "command.hiddenplayers.no_players": "現在非表示のプレイヤーはいません",
+  "command.hiddenplayers.title_page": "非表示のプレイヤー - %s/%s ページ",
+
+  "command.hideplayer.help": "Discordユーザーを非表示にします",
+  "command.hideplayer.access_control": "アクセス制御と optionalVerification の両方が無効の場合、minecraft オプションは使用できません",
+  "command.hideplayer.account_not_found": "ユーザー %s に連携されたMinecraftアカウントが見つかりません",
+
+  "command.unhideplayer.help": "Discordユーザーを表示します",
+
+  "command.reloadcache.help": "Botのキャッシュを強制的に再読み込みします",
+  "command.reloadcache.reloaded": "キャッシュを再読み込みしました",
+  "command.reloadcache.not_reloaded": "キャッシュの再読み込みに失敗しました。サーバーログを確認してください",
+
+  "command.setchannel.help": "Modが使用するチャンネルを設定します",
+  "command.setchannel.saved": "チャンネルを設定に保存しました。チャンネルを有効にするにはサーバーを再起動してください",
+  "command.setchannel.webhook_saved": "Webhookを設定に保存しました。Webhookを有効にするにはサーバーを再起動してください",
+  "command.setchannel.failed": "設定の保存に失敗しました: %s",
+
+  "command.staffunverify.help": "他のプレイヤーのMinecraftアカウントの認証を解除します",
+  "command.staffverify.help": "スタッフが認証手続きなしでMinecraftプレイヤーを認証できるようにします",
+
+  "command.unverify.help": "認証済みのMinecraftアカウントの認証を解除します",
+  "command.unverify.failed": "Minecraftアカウントの認証を解除できませんでした。もう一度お試しください",
+
+  "command.verify.help": "サーバーに参加するためにMinecraftアカウントを認証します",
+  "command.verify.missing_code": "認証コードを入力してください",
+  "command.verify.already_verified": "すでに認証済みのアカウントがあり、このサーバーでは複数のアカウントは許可されていません",
+  "command.verify.failed": "Minecraftアカウントを認証できませんでした。もう一度お試しください",
+
+  "command.verifiedaccounts.help": "認証済みのMinecraftアカウントの一覧を表示します",
+  "command.verifiedaccounts.title": "認証済みアカウント",
+  "command.verifiedaccounts.no_accounts": "このDiscordには認証済みのアカウントがありません",
+  "command.verifiedaccounts.title_page": "認証済みアカウント - %s/%s ページ",
+
+  "message.attachments": "(%s 件の添付ファイル)",
+  "message.replied_to": "%s への返信: %s",
+
+  "commands.not_allowed": "このチャンネルではMinecraftのコマンドは許可されていません",
+  "commands.permission_denied": "そのコマンドを実行する権限がありません",
+  "commands.command_not_allowed": "そのコマンドの実行は許可されていません",
+
+  "hiding.now_hidden": "%s を非表示にしました",
+  "hiding.failed": "プレイヤーを非表示にできませんでした。エラー: %s",
+  "hiding.not_hidden": "プレイヤーは非表示になっていません",
+  "hiding.unhidden": "プレイヤー %s の非表示を解除しました",
+  "hiding.unhide_failed": "プレイヤーの非表示を解除できませんでした。エラー: %s",
+
+  "mc.sdconfigeditor.opening": "Config Editorへの接続を初期化しています。リンクはログを確認してください",
+
+  "tooltip.display_name": "表示名",
+  "tooltip.username": "ユーザー名",
+  "tooltip.roles": "ロール"
+}
